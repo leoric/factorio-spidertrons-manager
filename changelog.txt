@@ -1,29 +1,74 @@
 ---------------------------------------------------------------------------------------------------
-Version: 0.4.7
-Date: 09. 08. 2026
+Version: 0.5.3
+Date: 03. 11. 2026
+  Bugfixes:
+    - Spidertrons no longer return to the character after completing a "go home" or "go location" command, even when issued immediately after "follow me".
+  Optimizations:
+    - Optimized camera position and zoom calculation code, achieving up to 4x performance improvement.
+    - Added a delayed retry (a few ticks) for failed path requests. Additionally, prevented sending multiple path requests within a single tick to reduce load.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.2
+Date: 02. 11. 2026
+  Major Features:
+    - Added a remote camera window to follow spidertron groups, accessible via Shift+Click on the "Center on group" button. The camera is dynamic and tracks the group.
+  Changes:
+    - Added a close button to all windows.
+    - Refactored the GUI code.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.1
+Date: 31. 10. 2026
+  Bugfixes:
+    - Squad with one spidertron now properly "applies options".
+---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 31. 10. 2026
+  Major Features:
+    - Added "Control Group" button: allows remote control of a single spidertron in a group, while the rest of the group automatically follows the leader.
   Features:
-    - Integrated SpidertronEnhancements pathfinding for 'Call to me'
+    - Added a default movement mode option in player settings: "Straight line" or "Pathfinding". Alternative method still available via Shift+Click.
+  Changes:
+    - Reworked UI: all spidertron groups are now accessible. Each planet has its own dedicated tab, which automatically switches when the player changes planets.
+    - Reworked data saving logic. Note: Existing spidertrons will require their home location to be set again after updating.
+  Bugfixes:
+    - Fixed "Follow me" behavior to work as intended: spidertrons now navigate to the exact location where they were called. If the player moves sufficiently far away, spidertrons will recalculate their path to the player's new position, repeating this until they are close enough to resume standard following behavior.
 ---------------------------------------------------------------------------------------------------
 Version: 0.4.6
-Date: 09. 08. 2026
-  Features:
-    - Added a new custom sprite instead of the default shortcut icon.
-    - Reordered button creation in `control.lua` for better visual consistency.
+Date: 19. 10. 2026
+  Major Features:
+    - New button: go to location. shift+click: with path finding. If selected area as location - spidertrons will be distributed within the area
+  Minor Features:
+    - Return window back if the player has declined to select area (home or location)
 ---------------------------------------------------------------------------------------------------
 Version: 0.4.5
-Date: 07. 08. 2026
-  Bugfixes:
-    - 'Show a group' button now works
+Date: 18. 10. 2026
+  Gui:
+    - The UI now properly reflects the creation and destruction of spidertrons.
 ---------------------------------------------------------------------------------------------------
 Version: 0.4.4
-Date: 26. 07. 2026
-  Bugfixes:
-    - Prevent duplicate or stale GUI windows on surface change
+Date: 17. 10. 2026
+  Major Features:
+    - Better path finding
 ---------------------------------------------------------------------------------------------------
 Version: 0.4.3
-Date: 12. 07. 2026
-  Changes:
-    - Updated to Factorio 2.1. No code changes were required.
+Date: 16. 10. 2026
+  Major Features:
+    - Spidertron manager window no longer closes when the map is opened.
+    - Another way to work with internal storage data.
+    - Now, when returning to their home area, Spidertrons will be distributed within the area selected as their home area.
+    - [!] Spidertrons' home positions have been reset. Нou will need to reassign them.
+  Graphics:
+    - "Go to home" sprite changed
+---------------------------------------------------------------------------------------------------
+Version: 0.4.2
+Date: 15. 10. 2026
+  Major Features:
+    - Compatible with Factorio 2.1
+    - I tried to do a pathfinding (shift+click), but it's not working well so far :(
+  Graphics:
+    - "Give remote" sprite changed
+    - "Follow me" sprite changed
+  Bugfixes:
+    - Fix open view
 ---------------------------------------------------------------------------------------------------
 Version: 0.4.1
 Date: 26. 01. 2025
